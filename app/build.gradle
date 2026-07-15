@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tencentbyd.karaokecar'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.tencentbyd.karaokecar'
+        minSdk 25
+        targetSdk 30
+        versionCode 10004
+        versionName '0.4.0'
+    }
+}

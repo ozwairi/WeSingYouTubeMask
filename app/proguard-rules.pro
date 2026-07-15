@@ -1,0 +1,2 @@
+-keep class com.audiocn.karaoke.** { *; }
+-keep class com.byd.minikaraoke.** { *; }

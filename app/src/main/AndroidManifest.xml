@@ -1,0 +1,68 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+
+    <queries>
+        <package android:name="com.android.youtube.premium"/>
+        <package android:name="com.android.youtube.music.premium"/>
+        <package android:name="com.byd.youtube"/>
+        <package android:name="com.byd.minikaraoke"/>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="WeSing YouTube Mask"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true">
+
+        <activity android:name="com.audiocn.karaoke.ui.SplashActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.audiocn.karaoke.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="tlkg"/>
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name="com.audiocn.karaoke.common.receiver.PlayControlBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.karaoke.intent.action.PLAY_CONTROL"/>
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.audiocn.karaoke.common.service.business.KaraokeBusinessService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.audiocn.karaoke.businessSDK"/>
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="com.audiocn.karaoke.bridge.YouTubeNotificationService"
+            android:label="WeSing YouTube Mask"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+            <service
+            android:name="com.audiocn.karaoke.bridge.YouTubeAudioCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection"/>
+    </application>
+</manifest>
